@@ -1,0 +1,56 @@
+.ball {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: red;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ball-1 {
+  animation: bounce1 1s infinite;
+}
+
+.ball-2 {
+  animation: bounce2 1s infinite;
+}
+
+@keyframes bounce1 {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, calc(50% - 100px));
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes bounce2 {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, calc(50% + 100px));
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.ball {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Add the following code */
+  animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  animation-direction: alternate;
+}
